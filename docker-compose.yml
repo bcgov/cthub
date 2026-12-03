@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   db:
-    image: postgres:17.11
+    image: postgres:17.12
     environment:
       - POSTGRES_DB=cthub
       - POSTGRES_USER=postgres
