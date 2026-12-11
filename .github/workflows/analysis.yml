@@ -68,7 +68,7 @@ jobs:
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:15
+        image: postgres:19
         env:
           POSTGRES_DB: cthub
           POSTGRES_USER: postgres
