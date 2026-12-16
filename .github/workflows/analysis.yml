@@ -46,7 +46,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security tab (PR)
         if: always() && github.event_name == 'pull_request'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           category: "trivy"
           sarif_file: "trivy-results.sarif"
@@ -55,7 +55,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security tab
         if: always() && github.event_name != 'pull_request'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           category: "trivy"
           sarif_file: "trivy-results.sarif"
@@ -82,7 +82,7 @@ jobs:
           - 5432:5432
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: bcgov/actions/test-and-analyse@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+      - uses: bcgov/actions/test-and-analyse@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
         env:
           DB_HOST: localhost
           DB_PORT: "5432"
@@ -111,6 +111,6 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 1
     steps:
-      - uses: bcgov/actions/workflow-results@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
+      - uses: bcgov/actions/workflow-results@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
         with:
           needs: ${{ toJson(needs) }}
